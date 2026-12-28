@@ -8,3 +8,27 @@ def solution(bandage, health, attacks):
 
 
 
+def solution(bandage, health, attacks):
+    casttime, per_recover, add_recover = bandage
+    maxhealth = health
+    curr = 0
+    casting = 0
+    
+    while attacks:
+        curr += 1
+        if curr == attacks[0][0]:
+            attack_time, damage = attacks.pop(0)
+            health -= damage
+            if health <= 0: return -1
+            casting = 0
+        else:
+            casting += 1
+            if casting >= casttime:
+                health += add_recover
+                casting = 0
+            health += per_recover
+            if health > maxhealth:
+                health = maxhealth
+        
+    return health
+
