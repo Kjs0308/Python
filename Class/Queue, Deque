@@ -135,3 +135,69 @@ for i in range(1,11):
 
 for _ in range(10):
     print(d.pop_rear(), end = ' ')
+
+
+
+
+#########################
+다시 배운 deque
+# class Deque:rear로 들어온 데이터, front로 들어온 데이터 구현
+# 비어있는 상태에서 rear나 front로 하나가 들어온 경우 rear와 front 모두 그 데이터를 바라봄.
+# 먼저 들어온 데이터는 다음에 들어온 데이터와 순서대로 연결(link)
+# 나가는 순서는 양쪽 끝에 있는(마지막으로 들어온 데이터들)이 먼저 나감
+# reverse 거꾸로 뒤집기
+
+class DeuqeElement:
+    def __init__(self, data, left, right):
+        self.data = data
+        self.left = left
+        self.right = right
+
+
+class Deque:
+    def __init__(self):
+        self.rear = None
+        self.front = None
+
+    def deque(self, rear=False):
+        if self.rear == None:
+            raise IndexError("빈 덱입니다.")
+        if self.rear == self.front:
+            ret_data = self.rear.data
+            self.rear = self.front = None
+            return ret_data
+        else:
+            if rear:
+                ret_data = self.rear.data
+                self.rear = self.rear.right
+                self.rear.left = None
+            else:
+                ret_data = self.front.data
+                self.front = self.front.left
+                self.front.right = None
+
+            return ret_data
+
+    def enque(self, data, rear=False):
+        if self.rear == None:
+            elem = DeuqeElement(data, None, None)
+            self.rear = self.front = elem
+        else:
+            if rear:
+                elem = DeuqeElement(data, None, self.rear)
+                self.rear.left = elem
+                self.rear = elem
+            else:
+                elem = DeuqeElement(data, self.front, None)
+                self.front.right = elem
+                self.front = elem
+
+
+d = Deque()
+for i in range(1,6):
+    d.enque(i,rear=True)
+for j in range(6,11):
+    d.enque(j)
+for _ in range(5):
+    print(d.deque(rear=True))
+    print(d.deque())
